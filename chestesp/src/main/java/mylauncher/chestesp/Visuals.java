@@ -32,6 +32,8 @@ public final class Visuals {
     private static final int SUB = 0xFF8A8AA0;
     private static boolean fbApplied = false;
     private static boolean prevCanCrit = false;
+    public static int critGlow = 0;
+    public static net.minecraft.entity.Entity critTarget = null;
 
     /** KillAura-индикатор: в момент крита по цели под прицелом — звук и красные частицы на цели. Не бьёт сам. */
     public static void critTick(MinecraftClient mc) {
@@ -43,19 +45,14 @@ public final class Visuals {
         net.minecraft.entity.Entity targetEntity = mc.crosshairTarget instanceof EntityHitResult eh
                 ? eh.getEntity() : null;
         boolean target = targetEntity instanceof net.minecraft.entity.LivingEntity le && le.isAlive() && le != p;
+        if (critGlow > 0) critGlow--;
         if (canCrit && ready && target && !prevCanCrit) {
+            critTarget = targetEntity;
             if (ClickGui.KA_SOUND.value)
                 mc.getSoundManager().play(net.minecraft.client.sound.PositionedSoundInstance.master(
                         net.minecraft.sound.SoundEvents.UI_BUTTON_CLICK.value(), 1.4f, 0.6f));
-            if (ClickGui.KA_PARTICLES.value && mc.world != null) {
-                net.minecraft.util.math.Box bb = targetEntity.getBoundingBox();
-                net.minecraft.particle.DustParticleEffect dust = dustParticle();
-                for (int i = 0; i < 10; i++) {
-                    double x = bb.minX + mc.world.random.nextDouble() * (bb.maxX - bb.minX);
-                    double y = bb.minY + mc.world.random.nextDouble() * (bb.maxY - bb.minY);
-                    double z = bb.minZ + mc.world.random.nextDouble() * (bb.maxZ - bb.minZ);
-                    mc.world.addImportantParticle(dust, x, y, z, 0, 0.05, 0);
-                }
+            if (ClickGui.KA_PARTICLES.value) {
+                critGlow = 6; // без частиц: короткая красная подсветка цели на несколько тиков
             }
         }
         prevCanCrit = canCrit && ready && target;

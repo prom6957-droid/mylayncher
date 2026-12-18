@@ -106,16 +106,20 @@ public class ChestEsp implements ClientModInitializer {
                 any = true;
                 continue;
             }
-            if (!(en instanceof MobEntity) || !en.isAlive()) continue;
+            boolean isPlayer = en instanceof net.minecraft.entity.player.PlayerEntity && en != mc.player;
+            if (!isPlayer && (!(en instanceof MobEntity) || !en.isAlive())) continue;
             boolean hostile = en instanceof Monster;
-            if (hostile ? !ClickGui.ME_HOSTILE.value : !ClickGui.ME_PASSIVE.value) continue;
-            float[] col = hostile ? new float[]{1f, 0.25f, 0.25f} : new float[]{0.3f, 1f, 0.4f};
+            boolean espOk = !isPlayer && (hostile ? ClickGui.ME_HOSTILE.value : ClickGui.ME_PASSIVE.value);
+            boolean tracerOk = isPlayer ? ClickGui.TR_PLAYERS.value : tracerAllows(en, hostile);
+            if (!espOk && !tracerOk) continue;
+            float[] col = isPlayer ? new float[]{1f, 0.9f, 0.2f}
+                    : hostile ? new float[]{1f, 0.25f, 0.25f} : new float[]{0.3f, 1f, 0.4f};
             Vec3d lp = en.getLerpedPos(td);
             Box bb = en.getBoundingBox().offset(lp.subtract(en.getPos())).offset(-cam.x, -cam.y, -cam.z);
-            if (ClickGui.MOB_ESP.enabled)
+            if (ClickGui.MOB_ESP.enabled && espOk)
                 box(buf, mat, (float) bb.minX, (float) bb.minY, (float) bb.minZ,
                         (float) bb.maxX, (float) bb.maxY, (float) bb.maxZ, col);
-            if (ClickGui.TRACERS.enabled)
+            if (ClickGui.TRACERS.enabled && tracerOk)
                 line(buf, mat, (float) look.x, (float) look.y, (float) look.z,
                         (float) ((bb.minX + bb.maxX) / 2), (float) ((bb.minY + bb.maxY) / 2),
                         (float) ((bb.minZ + bb.maxZ) / 2), col);
@@ -157,6 +161,20 @@ public class ChestEsp implements ClientModInitializer {
     }
 
     // Цвета: сундук — жёлтый, эндер-сундук — фиолетовый, шалкер — розовый, бочка — оранжевый
+    private static boolean tracerAllows(Entity en, boolean hostile) {
+        if (!hostile) return ClickGui.TR_PASSIVE.value;
+        String id = net.minecraft.registry.Registries.ENTITY_TYPE.getId(en.getType()).getPath();
+        return switch (id) {
+            case "zombie", "husk", "drowned", "zombie_villager" -> ClickGui.TR_ZOMBIE.value;
+            case "skeleton", "stray", "wither_skeleton" -> ClickGui.TR_SKELETON.value;
+            case "creeper" -> ClickGui.TR_CREEPER.value;
+            case "spider", "cave_spider" -> ClickGui.TR_SPIDER.value;
+            case "enderman" -> ClickGui.TR_ENDERMAN.value;
+            case "witch" -> ClickGui.TR_WITCH.value;
+            default -> ClickGui.TR_OTHER_HOSTILE.value;
+        };
+    }
+
     private static float[] colorFor(BlockEntity be) {
         if (be instanceof MobSpawnerBlockEntity) return ClickGui.SPAWNER_ESP.enabled ? new float[]{0.2f, 0.9f, 1f} : null;
         if (!ClickGui.CHEST_ESP.enabled) return null;
