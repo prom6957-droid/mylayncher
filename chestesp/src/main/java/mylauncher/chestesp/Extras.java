@@ -81,16 +81,16 @@ public final class Extras {
         }
         mmbPrev = mmb;
 
-        // FpsBoost: временно снижает частицы/облака/тени для хода
+        // FpsBoost: временно снижает частицы/облака для хода (через SimpleOption — работает на любой сборке 1.21.x)
         if (ClickGui.FPS_BOOST.enabled && !fpsApplied) {
             savedParticles = mc.options.getParticles().getValue();
-            savedClouds = mc.options.getCloudRenderModeValue();
+            savedClouds = mc.options.getCloudRenderMode().getValue();
             mc.options.getParticles().setValue(net.minecraft.client.option.ParticlesMode.MINIMAL);
-            mc.options.setCloudRenderModeValue(net.minecraft.client.option.CloudRenderMode.OFF);
+            mc.options.getCloudRenderMode().setValue(net.minecraft.client.option.CloudRenderMode.OFF);
             fpsApplied = true;
         } else if (!ClickGui.FPS_BOOST.enabled && fpsApplied) {
             if (savedParticles != null) mc.options.getParticles().setValue(savedParticles);
-            if (savedClouds != null) mc.options.setCloudRenderModeValue(savedClouds);
+            if (savedClouds != null) mc.options.getCloudRenderMode().setValue(savedClouds);
             fpsApplied = false;
         }
 
