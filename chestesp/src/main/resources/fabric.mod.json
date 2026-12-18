@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "chestesp",
+  "version": "${version}",
+  "name": "Chest ESP",
+  "description": "Подсвечивает сундуки сквозь стены. Клавиша H — вкл/выкл.",
+  "environment": "client",
+  "mixins": ["chestesp.mixins.json"],
+  "entrypoints": { "client": ["mylauncher.chestesp.ChestEsp"] },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "fabric-api": "*",
+    "minecraft": "~1.21"
+  }
+}
