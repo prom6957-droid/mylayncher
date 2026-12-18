@@ -269,9 +269,13 @@ public class ClickGui extends Screen {
 
     @Override
     public boolean keyPressed(int key, int scan, int mods) {
+        if (key == 256) { // Esc: сначала чистит поиск, второе нажатие закрывает меню
+            if (SEARCH_MOD.enabled && !search.isEmpty() && binding == null) { search = ""; return true; }
+            close();
+            return true;
+        }
         if (SEARCH_MOD.enabled && binding == null) {
             if (key == 259 && !search.isEmpty()) { search = search.substring(0, search.length() - 1); return true; }
-            if (key == 256) { search = ""; return true; }
         }
         if (binding != null) {
             // Esc, Delete или Backspace — снять бинд

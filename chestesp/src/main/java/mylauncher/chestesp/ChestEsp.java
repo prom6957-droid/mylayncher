@@ -122,6 +122,16 @@ public class ChestEsp implements ClientModInitializer {
             any = true;
         }
 
+        // CritIndicator: короткая красная подсветка цели вместо частиц
+        if (Visuals.critGlow > 0 && Visuals.critTarget != null && Visuals.critTarget.isAlive()) {
+            Vec3d tp = Visuals.critTarget.getLerpedPos(td);
+            Box tb = Visuals.critTarget.getBoundingBox().offset(tp.subtract(Visuals.critTarget.getPos()))
+                    .offset(-cam.x, -cam.y, -cam.z);
+            box(buf, mat, (float) tb.minX, (float) tb.minY, (float) tb.minZ,
+                    (float) tb.maxX, (float) tb.maxY, (float) tb.maxZ, new float[]{1f, 0.15f, 0.15f});
+            any = true;
+        }
+
         // China Hat — конус над головой (вид от 3-го лица)
         if (ClickGui.CHINA_HAT.enabled && !mc.options.getPerspective().isFirstPerson()) {
             Vec3d pp = mc.player.getLerpedPos(td);
