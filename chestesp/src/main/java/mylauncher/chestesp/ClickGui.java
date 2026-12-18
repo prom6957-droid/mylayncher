@@ -51,7 +51,18 @@ public class ClickGui extends Screen {
     public static final Setting ME_HOSTILE = new Setting("Враждебные", true);
     public static final Setting ME_PASSIVE = new Setting("Мирные", false);
     public static final Module MOB_ESP = new Module("MobESP", false).add(ME_HOSTILE).add(ME_PASSIVE);
-    public static final Module TRACERS = new Module("Tracers", false);
+    public static final Setting TR_ZOMBIE = new Setting("Зомби", true);
+    public static final Setting TR_SKELETON = new Setting("Скелет", true);
+    public static final Setting TR_CREEPER = new Setting("Крипер", true);
+    public static final Setting TR_SPIDER = new Setting("Паук", true);
+    public static final Setting TR_ENDERMAN = new Setting("Эндермен", true);
+    public static final Setting TR_WITCH = new Setting("Ведьма", true);
+    public static final Setting TR_OTHER_HOSTILE = new Setting("Другие враждебные", true);
+    public static final Setting TR_PASSIVE = new Setting("Мирные", false);
+    public static final Setting TR_PLAYERS = new Setting("Игроки", false);
+    public static final Module TRACERS = new Module("Tracers", false)
+            .add(TR_ZOMBIE).add(TR_SKELETON).add(TR_CREEPER).add(TR_SPIDER).add(TR_ENDERMAN).add(TR_WITCH)
+            .add(TR_OTHER_HOSTILE).add(TR_PASSIVE).add(TR_PLAYERS);
     public static final Module ARRAYLIST = new Module("ArrayList", true);
     public static final Setting CH_SIZE = new Setting("Размер", 2, 10, 1, 4, "");
     public static final Module CROSSHAIR = new Module("Crosshair", false).add(CH_SIZE);
