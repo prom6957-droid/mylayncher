@@ -54,7 +54,7 @@ public final class Visuals {
                     double x = bb.minX + mc.world.random.nextDouble() * (bb.maxX - bb.minX);
                     double y = bb.minY + mc.world.random.nextDouble() * (bb.maxY - bb.minY);
                     double z = bb.minZ + mc.world.random.nextDouble() * (bb.maxZ - bb.minZ);
-                    mc.world.addParticleClient(dust, x, y, z, 0, 0.05, 0);
+                    mc.world.addImportantParticle(dust, x, y, z, 0, 0.05, 0);
                 }
             }
         }
