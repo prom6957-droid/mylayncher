@@ -49,13 +49,12 @@ public final class Visuals {
                         net.minecraft.sound.SoundEvents.UI_BUTTON_CLICK.value(), 1.4f, 0.6f));
             if (ClickGui.KA_PARTICLES.value && mc.world != null) {
                 net.minecraft.util.math.Box bb = targetEntity.getBoundingBox();
+                net.minecraft.particle.DustParticleEffect dust = dustParticle();
                 for (int i = 0; i < 10; i++) {
                     double x = bb.minX + mc.world.random.nextDouble() * (bb.maxX - bb.minX);
                     double y = bb.minY + mc.world.random.nextDouble() * (bb.maxY - bb.minY);
                     double z = bb.minZ + mc.world.random.nextDouble() * (bb.maxZ - bb.minZ);
-                    mc.world.addParticleClient(net.minecraft.particle.ParticleTypes.DUST.getType()
-                                    != null ? dustParticle() : net.minecraft.particle.ParticleTypes.CRIT,
-                            x, y, z, 0, 0.05, 0);
+                    mc.world.addParticleClient(dust, x, y, z, 0, 0.05, 0);
                 }
             }
         }
